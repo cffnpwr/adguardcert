@@ -41,6 +41,7 @@ if ! [ -e "${AG_CERT_FILE}" ]; then
     # Drop the certificates staged on the previous boot so a removed
     # certificate is not kept alive in the system and APEX stores.
     rm -rf ${MODDIR}/apex-cacerts
+    rm -rf ${MODDIR}/system-cacerts
     rm -f ${MODDIR}/system/etc/security/cacerts/${AG_CERT_HASH}.*
     exit 0
 fi
@@ -67,7 +68,7 @@ if [ -d /apex/com.android.conscrypt/cacerts ]; then
     # Mount the staged store inside APEX if it is valid.
     CERTS_NUM="$(ls -1 ${MODDIR}/apex-cacerts | wc -l)"
     if [ "$CERTS_NUM" -gt 10 ]; then
-        /system/bin/sh ${MODDIR}/mount-cacerts.sh 1 $(pidof zygote zygote64)
+        /system/bin/sh ${MODDIR}/mount-cacerts.sh /apex/com.android.conscrypt/cacerts ${MODDIR}/apex-cacerts 1 $(pidof zygote zygote64)
     else
         echo "Cancelling replacing CA storage due to safety"
         rm -rf ${MODDIR}/apex-cacerts

@@ -27,7 +27,7 @@ child_pids() {
 [ "$(ls -1 "${MIRROR_DIR}" | wc -l)" -gt 10 ] || exit 0
 
 # Check for pid 1
-/system/bin/sh "${MODDIR}/mount-cacerts.sh" 1
+/system/bin/sh "${MODDIR}/mount-cacerts.sh" "${APEX_CERT_DIR}" "${MIRROR_DIR}" 1
 
 # late_start service runs in parallel with the boot, so zygote may not be started yet.
 while [ -z "$(pidof zygote zygote64)" ]; do
@@ -42,4 +42,4 @@ for pid in $(pidof zygote zygote64); do
     targets="${targets} ${pid} $(child_pids $pid)"
 done
 
-/system/bin/sh "${MODDIR}/mount-cacerts.sh" ${targets}
+/system/bin/sh "${MODDIR}/mount-cacerts.sh" "${APEX_CERT_DIR}" "${MIRROR_DIR}" ${targets}
